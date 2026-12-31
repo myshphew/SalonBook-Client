@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/*
+ * SalonBook brand tokens. Source: brand/01-brand-guidelines.md
+ * Tailwind's own colors, corner radii and shadows are cleared, so only
+ * brand values are available: bg-aubergine, text-ink, border-line, and so on.
+ */
+@theme static {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-aubergine: #32113a;
+  --color-aubergine-light: #55265f;
+  --color-ink: #2a1230;
+  --color-plum-grey: #665a6b;
+  --color-white: #ffffff;
+  --color-mist: #f3f2f6;
+  --color-line: #dad7e0;
+  --color-control-line: #8a8092;
+
+  /* Coral means "this one is yours". Never use it for text, links or buttons. */
+  --color-coral: #ff7f6b;
+
+  --color-pending: #6e4700;
+  --color-pending-bg: #fdefc8;
+  --color-confirmed: #14573a;
+  --color-confirmed-bg: #dcf2e5;
+  --color-cancelled: #8f1d1d;
+  --color-cancelled-bg: #fbe3e3;
+  --color-neutral: #4d4453;
+  --color-neutral-bg: #e9e7ee;
+  --color-error: #b3211e;
+
+  /* Only for things that float: dialogs, menus and toasts. */
+  --shadow-float: 0 16px 48px rgb(42 18 48 / 0.18);
+}
+
+@theme inline {
+  --font-heading: var(--font-belleza), "Optima", sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    min-height: 100dvh;
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.625;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-belleza), "Optima", sans-serif;
+    font-weight: 400;
+    font-synthesis: none;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: 2rem;
+    line-height: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.625rem;
+    line-height: 2rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.625rem;
+  }
+
+  @media (width >= 64rem) {
+    h1 {
+      font-size: 2.75rem;
+      line-height: 3rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      line-height: 2.375rem;
+    }
+
+    h3 {
+      font-size: 1.375rem;
+      line-height: 1.75rem;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-aubergine);
+    outline-offset: 2px;
+  }
+
+  .bg-aubergine :focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Centered content, 1200px at most, with the brand's side margins. */
+@utility page {
+  width: 100%;
+  max-width: calc(75rem + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  --page-margin: 1.25rem;
+
+  @media (width >= 40rem) {
+    --page-margin: 2rem;
+  }
+
+  @media (width >= 64rem) {
+    --page-margin: 3rem;
+  }
+}
+
+/* Home banner title. */
+@utility display {
+  font-size: 2.5rem;
+  line-height: 2.75rem;
+
+  @media (width >= 64rem) {
+    font-size: 4rem;
+    line-height: 4.125rem;
+  }
+}
+
+/* The one line under a title. */
+@utility lead {
+  max-width: 40rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+
+  @media (width >= 64rem) {
+    font-size: 1.25rem;
+    line-height: 2rem;
+  }
+}
+
+/* The logo's 45-degree cut. Use on one photo per page at most. */
+@utility cut {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 96px 100%, 0 calc(100% - 96px));
+}

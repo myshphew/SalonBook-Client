@@ -101,6 +101,19 @@
     outline-color: var(--color-white);
   }
 
+  button,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  /* Lucide icons, drawn with square ends to match the logo. */
+  .lucide {
+    stroke-width: 1.5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
@@ -155,4 +168,44 @@
 /* The logo's 45-degree cut. Use on one photo per page at most. */
 @utility cut {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 96px 100%, 0 calc(100% - 96px));
+}
+
+/* A plain arrow for select boxes, in the control line color. */
+@utility select-arrow {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%232a1230' stroke-width='1.5'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+}
+
+/* Toasts come from Sonner. These rules give them the brand's shape and colors. */
+[data-sonner-toast].sb-toast {
+  gap: 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  box-shadow: var(--shadow-float);
+
+  &[data-type="success"] [data-icon] {
+    color: var(--color-confirmed);
+  }
+
+  &[data-type="error"] {
+    border-color: var(--color-error);
+  }
+
+  &[data-type="error"] [data-icon] {
+    color: var(--color-error);
+  }
+
+  & [data-close-button] {
+    border-color: var(--color-control-line);
+    border-radius: 0;
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
 }

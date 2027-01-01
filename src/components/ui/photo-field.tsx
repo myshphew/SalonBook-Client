@@ -12,6 +12,7 @@ export function PhotoField({
   file,
   onChange,
   current,
+  onRemoveCurrent,
   hint = "JPG, PNG or WebP, up to 4 MB.",
   error,
   previewClassName = "size-20",
@@ -21,6 +22,8 @@ export function PhotoField({
   onChange: (file: File | undefined) => void;
   /** Shown until a new photo is chosen. */
   current?: ReactNode;
+  /** Adds a Remove button for the photo that's already saved. */
+  onRemoveCurrent?: () => void;
   hint?: ReactNode;
   error?: string;
   previewClassName?: string;
@@ -75,8 +78,8 @@ export function PhotoField({
               }}
             />
           </label>
-          {file && (
-            <Button variant="quiet" onClick={() => choose(undefined)}>
+          {(file || onRemoveCurrent) && (
+            <Button variant="quiet" onClick={() => (file ? choose(undefined) : onRemoveCurrent?.())}>
               <X size={20} aria-hidden />
               Remove
             </Button>

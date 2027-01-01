@@ -8,6 +8,7 @@ import {
   LogOut,
   Search,
   Tag,
+  UserRound,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -25,6 +26,7 @@ const items: Record<"customer" | "admin", NavItem[]> = {
   customer: [
     { href: "/dashboard/customer", label: "Overview", icon: LayoutDashboard },
     { href: "/dashboard/customer/appointments", label: "My appointments", icon: CalendarDays },
+    { href: "/dashboard/customer/profile", label: "My profile", icon: UserRound },
   ],
   admin: [
     { href: "/dashboard/admin", label: "Overview", icon: LayoutDashboard },
@@ -32,6 +34,7 @@ const items: Record<"customer" | "admin", NavItem[]> = {
     { href: "/dashboard/admin/appointments", label: "Manage appointments", icon: CalendarDays },
     { href: "/dashboard/admin/users", label: "Manage users", icon: Users },
     { href: "/dashboard/admin/transactions", label: "Transactions", icon: CreditCard },
+    { href: "/dashboard/admin/profile", label: "My profile", icon: UserRound },
   ],
 };
 

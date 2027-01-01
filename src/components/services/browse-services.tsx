@@ -73,6 +73,7 @@ export function BrowseServices() {
         </Field>
       </div>
 
+      <h2 className="sr-only">Services</h2>
       <div className="mt-8 mb-8 flex min-h-11 flex-wrap items-center justify-between gap-x-6">
         <p role="status" className="text-plum-grey">
           {data && `${data.total} ${data.total === 1 ? "service" : "services"}`}

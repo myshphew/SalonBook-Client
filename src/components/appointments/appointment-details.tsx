@@ -59,6 +59,7 @@ function Details({ appointment, showCustomer }: { appointment: Appointment; show
       </Row>
       <Row label="Payment">
         <StatusBadge status={appointment.paymentStatus} />
+        {appointment.paidAt && <span className="ml-3">{formatMoment(appointment.paidAt)}</span>}
       </Row>
       <Row label="Requested">{formatMoment(appointment.createdAt)}</Row>
       <Row label="Message">
@@ -72,7 +73,7 @@ function Details({ appointment, showCustomer }: { appointment: Appointment; show
   );
 }
 
-function Row({ label, children }: { label: string; children: ReactNode }) {
+export function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid gap-x-6 py-3 sm:grid-cols-[10rem_1fr]">
       <dt className="text-sm/6.5 text-plum-grey">{label}</dt>

@@ -9,6 +9,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/field";
 import { EmptyState, ErrorState } from "@/components/ui/messages";
 import { Pages } from "@/components/ui/pages";
+import { readPage } from "@/lib/page-number";
 import { categories, servicesQuery, type Category, type ServiceSort } from "@/lib/services";
 import { ServiceGrid, ServiceGridLoading } from "./service-card";
 
@@ -23,13 +24,12 @@ function useFilters() {
   const params = useSearchParams();
   const category = params.get("category") as Category | null;
   const sort = params.get("sort") as ServiceSort | null;
-  const page = Number(params.get("page"));
   return {
     search: params.get("search")?.trim().slice(0, 80) ?? "",
     // Anything the address gets wrong is ignored.
     category: category && categories.includes(category) ? category : undefined,
     sort: sorts.find((item) => item.value === sort)?.value ?? "newest",
-    page: Number.isInteger(page) && page >= 1 && page <= 1000 ? page : 1,
+    page: readPage(params),
   };
 }
 

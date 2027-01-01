@@ -22,6 +22,8 @@ export function Toaster() {
 
 export const notify = {
   success(message: string) {
+    // An earlier error is out of date once the action has worked.
+    toast.dismiss();
     toast.success(message, { duration: 5000 });
   },
   /** Errors stay until the person closes them. */

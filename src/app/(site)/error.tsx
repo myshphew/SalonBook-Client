@@ -1,19 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { PageMessage } from "@/components/ui/messages";
+import { PageError } from "@/components/site/page-error";
 
-export default function SiteError({ error, retry }: { error: unknown; retry: () => void }) {
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
+type ErrorProps = { error: unknown; retry: () => void };
 
+export default function SiteError(props: ErrorProps) {
   return (
     <div className="page">
-      <PageMessage title="This page didn't load" action={<Button onClick={retry}>Try again</Button>}>
-        Something failed on our side. Your appointments and payments aren&apos;t affected.
-      </PageMessage>
+      <PageError {...props} />
     </div>
   );
 }

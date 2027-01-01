@@ -26,6 +26,11 @@ const profileRules = z.object({
   phone: phoneRule.or(z.literal("")).nullish(),
 });
 
+const formRules: Record<string, z.ZodObject | undefined> = {
+  "/sign-up/email": signUpRules,
+  "/update-user": profileRules,
+};
+
 export const auth = betterAuth({
   appName: "SalonBook",
   baseURL: siteUrl,
@@ -77,8 +82,8 @@ export const auth = betterAuth({
 
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
-      if (ctx.path === "/sign-up/email") check(signUpRules, ctx.body);
-      if (ctx.path === "/update-user") check(profileRules, ctx.body);
+      const rules = formRules[ctx.path];
+      if (rules) return { context: { body: { ...ctx.body, ...check(rules, ctx.body) } } };
     }),
   },
 
@@ -116,10 +121,13 @@ export const auth = betterAuth({
   ],
 });
 
-/** Refuses the request with the first problem, in the same words as the form. */
-function check(rules: z.ZodType, body: unknown) {
+/**
+ * Returns the tidied values, without spaces around them. If something is wrong,
+ * it refuses the request with the first problem, in the same words as the form.
+ */
+function check(rules: z.ZodObject, body: unknown) {
   const result = rules.safeParse(body);
-  if (result.success) return;
+  if (result.success) return result.data;
   throw new APIError("BAD_REQUEST", {
     code: "INVALID_FIELD",
     message: result.error.issues[0]?.message ?? "Check the form and try again.",

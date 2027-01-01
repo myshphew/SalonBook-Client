@@ -7,7 +7,9 @@ export function safeReturnPath(value: string | null | undefined) {
   try {
     const site = "http://salonbook.invalid";
     const url = new URL(value, site);
-    return url.origin === site ? url.pathname + url.search : undefined;
+    const path = url.pathname + url.search;
+    // "/.//other.site" is cleaned up to "//other.site", which browsers read as a website.
+    return url.origin === site && !path.startsWith("//") ? path : undefined;
   } catch {
     return undefined;
   }

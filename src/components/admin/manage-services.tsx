@@ -13,8 +13,8 @@ import { EmptyState, ErrorState } from "@/components/ui/messages";
 import { Pages } from "@/components/ui/pages";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { notify } from "@/components/ui/toast";
+import { readPage } from "@/lib/address";
 import { formatDuration, formatPrice } from "@/lib/format";
-import { readPage } from "@/lib/page-number";
 import { adminServicesQuery, deleteService, updateService, type Service } from "@/lib/services";
 
 type Asking = { action: "delete" | "deactivate"; service: Service };

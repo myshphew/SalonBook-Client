@@ -21,7 +21,7 @@ export function Navbar() {
             width={212}
             height={32}
             className="h-8 w-auto"
-            priority
+            preload
           />
         </Link>
         <Suspense>

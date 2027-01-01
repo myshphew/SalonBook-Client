@@ -55,7 +55,7 @@ export function Button({
     >
       {busyLabel ? (
         // Both labels share one grid cell, so the wider one sets the width.
-        <span className="grid justify-items-center">
+        <span className={cx("grid", variant === "quiet" ? "justify-items-start" : "justify-items-center")}>
           <span
             className={cx("col-start-1 row-start-1 inline-flex items-center gap-2", busy && "invisible")}
           >

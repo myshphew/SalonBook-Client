@@ -4,25 +4,27 @@ import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { AppointmentDetails } from "@/components/appointments/appointment-details";
-import { StatusFilter } from "@/components/appointments/status-filter";
 import { useAppointmentAction } from "@/components/appointments/use-appointment-action";
 import { MessagePanel, PageHeader, Panel, TableLoading } from "@/components/dashboard/dashboard-page";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { DataTable, type Column } from "@/components/ui/data-table";
 import { ConfirmDialog } from "@/components/ui/dialog";
+import { FilterTabs } from "@/components/ui/filter-tabs";
 import { EmptyState, ErrorState } from "@/components/ui/messages";
 import { Pages } from "@/components/ui/pages";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { readPage } from "@/lib/address";
 import {
   allAppointmentsQuery,
   cancelAppointment,
   confirmAppointment,
   readStatus,
   serviceNameOf,
+  statusLabels,
   type Appointment,
 } from "@/lib/appointments";
 import { formatDate, formatMoment, formatPrice } from "@/lib/format";
-import { readPage } from "@/lib/page-number";
+import { Person } from "./person";
 
 const path = "/dashboard/admin/appointments";
 
@@ -37,7 +39,7 @@ export function ManageAppointments() {
       <PageHeader title="Manage appointments">
         Confirm a request, and the customer can pay for it. The newest requests come first.
       </PageHeader>
-      <StatusFilter href={path} current={status} />
+      <FilterTabs href={path} current={status} options={statusLabels} />
       {isPending ? (
         <TableLoading label="Loading appointments" />
       ) : error ? (
@@ -85,15 +87,7 @@ function AppointmentsTable({ appointments }: { appointments: Appointment[] }) {
     {
       header: "Customer",
       className: "xl:w-48",
-      cell: ({ customer }) =>
-        customer ? (
-          <>
-            <span className="block font-medium wrap-anywhere">{customer.name}</span>
-            <span className="block text-sm wrap-anywhere text-plum-grey">{customer.email}</span>
-          </>
-        ) : (
-          "Deleted account"
-        ),
+      cell: ({ customer }) => <Person person={customer} />,
     },
     {
       header: "Service",

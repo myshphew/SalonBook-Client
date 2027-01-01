@@ -99,6 +99,12 @@ export const canPay = ({ status, paymentStatus }: Appointment) =>
 export const serviceNameOf = ({ service }: Pick<Appointment, "service">) =>
   service?.serviceName ?? "Deleted service";
 
+export const statusLabels: Record<AppointmentStatus, string> = {
+  pending: "Pending",
+  confirmed: "Confirmed",
+  cancelled: "Cancelled",
+};
+
 /** Reads ?status= from the address, and ignores anything that isn't a status. */
 export const readStatus = (params: URLSearchParams) =>
   appointmentStatuses.find((status) => status === params.get("status"));

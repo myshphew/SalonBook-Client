@@ -7,22 +7,23 @@ import { MessagePanel, PageHeader, Panel, TableLoading } from "@/components/dash
 import { ServicePhoto } from "@/components/services/service-photo";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/dialog";
+import { FilterTabs } from "@/components/ui/filter-tabs";
 import { EmptyState, ErrorState } from "@/components/ui/messages";
 import { Pages } from "@/components/ui/pages";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { readPage } from "@/lib/address";
 import {
   cancelOwnAppointment,
   canPay,
   ownAppointmentsQuery,
   readStatus,
   serviceNameOf,
+  statusLabels,
   type Appointment,
 } from "@/lib/appointments";
 import { formatDate, formatMoment, formatPrice } from "@/lib/format";
-import { readPage } from "@/lib/page-number";
 import { AppointmentDetails } from "./appointment-details";
 import { PayNow } from "./pay-now";
-import { StatusFilter } from "./status-filter";
 import { useAppointmentAction } from "./use-appointment-action";
 
 const path = "/dashboard/customer/appointments";
@@ -38,7 +39,7 @@ export function MyAppointments() {
       <PageHeader title="My appointments">
         You can cancel a request while it&apos;s pending, and pay once the salon confirms it.
       </PageHeader>
-      <StatusFilter href={path} current={status} />
+      <FilterTabs href={path} current={status} options={statusLabels} />
       {isPending ? (
         <TableLoading label="Loading your appointments" rows={3} />
       ) : error ? (

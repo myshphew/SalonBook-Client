@@ -2,20 +2,21 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { describe, Field, FieldError, Input } from "@/components/ui/field";
 import { notify } from "@/components/ui/toast";
 import { emailRule } from "@/lib/account-rules";
-import { authClient, useSession } from "@/lib/auth-client";
+import { authClient } from "@/lib/auth-client";
 import { safeReturnPath } from "@/lib/return-path";
 import { OrDivider } from "./auth-page";
 import { GoogleButton } from "./google-button";
 import { PasswordInput } from "./password-input";
 import { useAfterSignIn } from "./use-after-sign-in";
+import { useSkipWhenSignedIn } from "./use-skip-when-signed-in";
 
 const rules = z.object({
   email: emailRule,
@@ -36,21 +37,15 @@ function googleError(code: string) {
 
 export function SignInForm() {
   const params = useSearchParams();
-  const router = useRouter();
   const returnPath = safeReturnPath(params.get("next"));
   const googleCode = params.get("error");
   const afterSignIn = useAfterSignIn(returnPath);
-  const { data: session } = useSession();
   const [formError, setFormError] = useState<string>();
 
   const form = useForm({ resolver: zodResolver(rules), defaultValues: { email: "", password: "" } });
   const { errors, isSubmitting, isSubmitSuccessful } = form.formState;
 
-  // Someone who is already signed in doesn't need this page.
-  const alreadySignedIn = Boolean(session) && !isSubmitting && !isSubmitSuccessful;
-  useEffect(() => {
-    if (alreadySignedIn) router.replace((returnPath ?? "/dashboard") as "/dashboard");
-  }, [alreadySignedIn, returnPath, router]);
+  useSkipWhenSignedIn(returnPath, { paused: isSubmitting || isSubmitSuccessful });
 
   async function signIn(values: z.infer<typeof rules>) {
     setFormError(undefined);

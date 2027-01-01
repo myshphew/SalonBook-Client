@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
+import { RequestAppointment } from "@/components/appointments/request-appointment";
 import { AccountBlocked } from "@/components/site/access-messages";
 import { ErrorState, PageMessage } from "@/components/ui/messages";
 import { Loading, Skeleton } from "@/components/ui/skeleton";
@@ -23,7 +24,7 @@ export function ServiceDetails({ id }: { id: string }) {
     <div className="pt-6 pb-18 sm:pb-24 lg:pt-10 lg:pb-32">
       <BackLink />
       <div className={layoutClass}>
-        <div className="cut relative aspect-4/3 bg-neutral-bg lg:aspect-square">
+        <div className="cut relative aspect-4/3 bg-neutral-bg lg:sticky lg:top-26 lg:aspect-square lg:self-start">
           <ServicePhoto
             src={service.image}
             name={service.serviceName}
@@ -48,6 +49,7 @@ export function ServiceDetails({ id }: { id: string }) {
           </dl>
           {/* Keeps the line breaks the salon typed. */}
           <p className="mt-8 max-w-prose wrap-anywhere whitespace-pre-line">{service.description}</p>
+          <RequestAppointment serviceId={service._id} />
         </div>
       </div>
     </div>

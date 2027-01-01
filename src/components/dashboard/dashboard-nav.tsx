@@ -1,6 +1,14 @@
 "use client";
 
-import { CalendarDays, House, LayoutDashboard, LogOut, Tag, type LucideIcon } from "lucide-react";
+import {
+  CalendarDays,
+  House,
+  LayoutDashboard,
+  LogOut,
+  Search,
+  Tag,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSignOut } from "@/components/site/use-sign-out";
@@ -12,10 +20,14 @@ type NavItem = { href: string; label: string; icon: LucideIcon };
 
 // The server checks the role again on every page and every request.
 const items: Record<"customer" | "admin", NavItem[]> = {
-  customer: [{ href: "/dashboard/customer", label: "Overview", icon: LayoutDashboard }],
+  customer: [
+    { href: "/dashboard/customer", label: "Overview", icon: LayoutDashboard },
+    { href: "/dashboard/customer/appointments", label: "My appointments", icon: CalendarDays },
+  ],
   admin: [
     { href: "/dashboard/admin", label: "Overview", icon: LayoutDashboard },
     { href: "/dashboard/admin/services", label: "Manage services", icon: Tag },
+    { href: "/dashboard/admin/appointments", label: "Manage appointments", icon: CalendarDays },
   ],
 };
 
@@ -68,7 +80,7 @@ export function DashboardNav({ tone }: { tone: "dark" | "light" }) {
           Home
         </Link>
         <Link href="/services" className={cx(itemClass, idle)}>
-          <CalendarDays size={20} aria-hidden />
+          <Search size={20} aria-hidden />
           Browse services
         </Link>
         <button type="button" onClick={signOut} className={cx(itemClass, idle, "w-full text-left")}>

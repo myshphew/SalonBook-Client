@@ -24,7 +24,7 @@ export function AuthPage({
         </div>
       </div>
       <div className="relative hidden lg:block">
-        <Image src={photo} alt="" fill sizes="50vw" className="object-cover" priority />
+        <Image src={photo} alt="" fill sizes="50vw" className="object-cover" preload />
       </div>
     </div>
   );

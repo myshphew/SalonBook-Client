@@ -65,16 +65,16 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          {salon.isPlaceholder && (
-            <p className="mt-3 max-w-56 text-sm">
-              Placeholder links. The salon&apos;s own pages are still to be added.
-            </p>
-          )}
         </div>
       </div>
 
       <div className="page pb-10">
-        <p className="border-t border-aubergine-light pt-6 text-sm">© 2027 SalonBook</p>
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-aubergine-light pt-6 text-sm">
+          <p>© 2027 SalonBook</p>
+          {salon.isFictional && (
+            <p>SalonBook is a fictional salon. The contact details and social links are samples.</p>
+          )}
+        </div>
       </div>
     </footer>
   );

@@ -1,19 +1,20 @@
 /**
  * The salon's own details, shown in the footer.
  *
- * PLACEHOLDERS: the real details haven't been supplied yet. Replace every value
- * marked "to be added", and point the social links at the salon's own pages.
+ * SalonBook is a fictional salon, so these are samples. The phone number is from a range
+ * kept for fiction, and no real website or inbox can use a .example address. For a real
+ * salon, replace everything here and set isFictional to false.
  */
 export const salon = {
-  phone: "Phone number to be added",
-  email: "Email address to be added",
-  address: ["Street address to be added", "City and postcode to be added"],
-  hours: ["Weekday hours to be added", "Weekend hours to be added"],
+  phone: "555-0142",
+  email: "hello@salonbook.example",
+  address: ["24 Jasmine Row", "Dhaka, Bangladesh"],
+  // Keep these in step with the time slots in the server's src/config/salon.ts.
+  hours: ["Every day, 10:00 to 19:00", "Last appointment at 16:00"],
   social: [
     { label: "Instagram", href: "https://www.instagram.com/" },
     { label: "Facebook", href: "https://www.facebook.com/" },
     { label: "TikTok", href: "https://www.tiktok.com/" },
   ],
-  /** Set to false once the details above are real. */
-  isPlaceholder: true,
+  isFictional: true,
 };

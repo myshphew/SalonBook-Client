@@ -179,8 +179,12 @@
 }
 
 /* Toasts come from Sonner. These rules give them the brand's shape and colors. */
-[data-sonner-toast].sb-toast {
+[data-sonner-toast][data-styled].sb-toast {
+  --toast-close-button-start: auto;
+  --toast-close-button-end: 0.5rem;
+  --toast-close-button-transform: translateY(-50%);
   gap: 0.75rem;
+  padding-right: 3.25rem;
   border: 1px solid var(--color-line);
   border-radius: 0;
   background: var(--color-white);
@@ -203,9 +207,17 @@
   }
 
   & [data-close-button] {
-    border-color: var(--color-control-line);
+    top: 50%;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
     border-radius: 0;
-    background: var(--color-white);
+    background: transparent;
     color: var(--color-ink);
+
+    & svg {
+      width: 1rem;
+      height: 1rem;
+    }
   }
 }

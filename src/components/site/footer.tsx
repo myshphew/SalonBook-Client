@@ -2,12 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { salon } from "@/lib/salon";
+import { FooterAccountLinks } from "./footer-account-links";
 
 const links = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Browse services" },
-  { href: "/sign-in", label: "Sign in" },
-  { href: "/sign-up", label: "Sign up" },
 ];
 
 const linkClass =
@@ -41,6 +40,7 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <FooterAccountLinks linkClass={linkClass} />
           </ul>
         </nav>
 

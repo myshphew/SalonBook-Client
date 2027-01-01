@@ -3,13 +3,13 @@
 import { CircleAlert, CircleCheck } from "lucide-react";
 import { Toaster as Sonner, toast } from "sonner";
 
-/** Top right on desktop, top on mobile. */
+/** Top right on desktop, top on mobile, and below the navbar so it never covers the menu. */
 export function Toaster() {
   return (
     <Sonner
       position="top-right"
-      offset={24}
-      mobileOffset={16}
+      offset={{ top: 88, right: 24 }}
+      mobileOffset={{ top: 80, left: 16, right: 16 }}
       closeButton
       icons={{
         success: <CircleCheck size={20} aria-hidden />,

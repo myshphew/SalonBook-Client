@@ -12,6 +12,7 @@ import { Pages } from "@/components/ui/pages";
 import { StatusBadge } from "@/components/ui/status-badge";
 import {
   cancelOwnAppointment,
+  canPay,
   ownAppointmentsQuery,
   readStatus,
   serviceNameOf,
@@ -20,6 +21,7 @@ import {
 import { formatDate, formatMoment, formatPrice } from "@/lib/format";
 import { readPage } from "@/lib/page-number";
 import { AppointmentDetails } from "./appointment-details";
+import { PayNow } from "./pay-now";
 import { StatusFilter } from "./status-filter";
 import { useAppointmentAction } from "./use-appointment-action";
 
@@ -34,7 +36,7 @@ export function MyAppointments() {
   return (
     <>
       <PageHeader title="My appointments">
-        The salon confirms each request. You can cancel one while it&apos;s still pending.
+        You can cancel a request while it&apos;s pending, and pay once the salon confirms it.
       </PageHeader>
       <StatusFilter href={path} current={status} />
       {isPending ? (
@@ -153,6 +155,11 @@ function AppointmentItem({
           <StatusBadge status={appointment.status} />
           <StatusBadge status={appointment.paymentStatus} />
         </div>
+        {canPay(appointment) && (
+          <div className="mt-4">
+            <PayNow appointment={appointment} size="table" />
+          </div>
+        )}
         <div className="mt-2 flex flex-wrap gap-x-6">
           <Button variant="quiet" size="table" onClick={onView}>
             <span>View details{forReaders}</span>

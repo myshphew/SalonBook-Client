@@ -17,6 +17,8 @@ export type Appointment = {
   servicePrice: number;
   status: AppointmentStatus;
   paymentStatus: "unpaid" | "paid";
+  /** When Stripe confirmed the payment. */
+  paidAt?: string;
   createdAt: string;
 };
 
@@ -56,6 +58,20 @@ const listQuery = (path: string, key: string) => (filters: AppointmentFilters) =
 export const ownAppointmentsQuery = listQuery("/appointments", "own");
 export const allAppointmentsQuery = listQuery("/admin/appointments", "all");
 
+export const ownAppointmentQuery = (id: string) =>
+  queryOptions({
+    queryKey: ["appointments", "one", id],
+    queryFn: ({ signal }) => api<Appointment>(`/appointments/${encodeURIComponent(id)}`, { signal }),
+  });
+
+/** The appointment that belongs to a Stripe Checkout page. */
+export const checkoutQuery = (sessionId: string) =>
+  queryOptions({
+    queryKey: ["appointments", "checkout", sessionId],
+    queryFn: ({ signal }) =>
+      api<Appointment>(`/appointments/checkout/${encodeURIComponent(sessionId)}`, { signal }),
+  });
+
 export type AppointmentRequest = {
   serviceId: string;
   appointmentDate: string;
@@ -66,12 +82,19 @@ export type AppointmentRequest = {
 export const requestAppointment = (values: AppointmentRequest) =>
   api<Appointment>("/appointments", { method: "POST", body: values });
 
+/** Returns the address of Stripe's payment page. */
+export const startCheckout = (id: string) =>
+  api<{ url: string }>(`/appointments/${id}/checkout`, { method: "POST" });
+
 const change = (path: string, action: string) => (appointment: Appointment) =>
   api<Appointment>(`${path}/${appointment._id}/${action}`, { method: "PATCH" });
 
 export const cancelOwnAppointment = change("/appointments", "cancel");
 export const confirmAppointment = change("/admin/appointments", "confirm");
 export const cancelAppointment = change("/admin/appointments", "cancel");
+
+export const canPay = ({ status, paymentStatus }: Appointment) =>
+  status === "confirmed" && paymentStatus === "unpaid";
 
 export const serviceNameOf = ({ service }: Pick<Appointment, "service">) =>
   service?.serviceName ?? "Deleted service";

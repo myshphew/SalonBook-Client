@@ -2,11 +2,13 @@
 
 import {
   CalendarDays,
+  CreditCard,
   House,
   LayoutDashboard,
   LogOut,
   Search,
   Tag,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -28,6 +30,8 @@ const items: Record<"customer" | "admin", NavItem[]> = {
     { href: "/dashboard/admin", label: "Overview", icon: LayoutDashboard },
     { href: "/dashboard/admin/services", label: "Manage services", icon: Tag },
     { href: "/dashboard/admin/appointments", label: "Manage appointments", icon: CalendarDays },
+    { href: "/dashboard/admin/users", label: "Manage users", icon: Users },
+    { href: "/dashboard/admin/transactions", label: "Transactions", icon: CreditCard },
   ],
 };
 

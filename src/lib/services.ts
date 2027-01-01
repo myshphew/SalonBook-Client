@@ -73,3 +73,22 @@ export const serviceQuery = (id: string) =>
     queryKey: ["services", "one", id],
     queryFn: ({ signal }) => api<Service>(`/services/${encodeURIComponent(id)}`, { signal }),
   });
+
+/** Includes inactive services. Admins only. */
+export const adminServicesQuery = (filters: ServiceFilters) =>
+  queryOptions({
+    queryKey: ["services", "admin", filters],
+    queryFn: ({ signal }) => api<ServiceList>(`/admin/services${toQuery(filters)}`, { signal }),
+    placeholderData: keepPreviousData,
+  });
+
+export type ServiceValues = Omit<Service, "_id" | "createdAt">;
+
+export const createService = (values: ServiceValues) =>
+  api<Service>("/services", { method: "POST", body: values });
+
+export const updateService = (id: string, changes: Partial<ServiceValues>) =>
+  api<Service>(`/services/${encodeURIComponent(id)}`, { method: "PATCH", body: changes });
+
+export const deleteService = (id: string) =>
+  api<void>(`/services/${encodeURIComponent(id)}`, { method: "DELETE" });

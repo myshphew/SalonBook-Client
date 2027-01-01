@@ -57,7 +57,7 @@ export function DataTable<Row>({ caption, columns, rows, rowKey }: DataTableProp
                 role="cell"
                 className={cx(
                   "flex items-start justify-between gap-6 py-1.5 xl:table-cell xl:border-b xl:border-line xl:px-4 xl:py-4 xl:align-middle xl:first:pl-6 xl:last:pr-6",
-                  column.numeric && "tabular-nums xl:text-right",
+                  column.numeric && "whitespace-nowrap tabular-nums xl:text-right",
                   column.className,
                 )}
               >

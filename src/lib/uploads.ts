@@ -17,3 +17,19 @@ export async function uploadPhoto(kind: "profile" | "service", file: File) {
   const { url } = await api<{ url: string }>(`/uploads/${kind}`, { method: "POST", body });
   return url;
 }
+
+/** Tries a pasted address in the browser, because many addresses lead to a page instead of a photo. */
+export function opensAsPhoto(address: string) {
+  return new Promise<boolean>((resolve) => {
+    const image = new Image();
+    const finish = (opens: boolean) => {
+      clearTimeout(timer);
+      resolve(opens);
+    };
+    const timer = setTimeout(() => finish(false), 10_000);
+    image.referrerPolicy = "no-referrer";
+    image.onload = () => finish(true);
+    image.onerror = () => finish(false);
+    image.src = address;
+  });
+}

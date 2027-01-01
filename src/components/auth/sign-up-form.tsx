@@ -16,7 +16,7 @@ import { forgetToken } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { cx } from "@/lib/cx";
 import { safeReturnPath } from "@/lib/return-path";
-import { uploadPhoto } from "@/lib/uploads";
+import { opensAsPhoto, uploadPhoto } from "@/lib/uploads";
 import { OrDivider } from "./auth-page";
 import { GoogleButton } from "./google-button";
 import { PasswordInput } from "./password-input";
@@ -47,6 +47,14 @@ export function SignUpForm() {
 
   async function signUp({ image, ...values }: z.infer<typeof rules>) {
     setFormError(undefined);
+    if (!photo && image && !(await opensAsPhoto(image))) {
+      form.setError(
+        "image",
+        { message: "That address doesn't open a photo. Check it, or leave it empty." },
+        { shouldFocus: true },
+      );
+      return;
+    }
     const { error } = await authClient.signUp.email({
       ...values,
       // A chosen photo wins over a pasted address.

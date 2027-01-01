@@ -3,8 +3,8 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check } from "lucide-react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,7 @@ import { PhotoField } from "@/components/ui/photo-field";
 import { notify } from "@/components/ui/toast";
 import { emailRule, imageUrlRule, nameRule, passwordRule, passwordRules } from "@/lib/account-rules";
 import { forgetToken } from "@/lib/api";
-import { authClient, useSession } from "@/lib/auth-client";
+import { authClient } from "@/lib/auth-client";
 import { cx } from "@/lib/cx";
 import { safeReturnPath } from "@/lib/return-path";
 import { uploadPhoto } from "@/lib/uploads";
@@ -21,6 +21,7 @@ import { OrDivider } from "./auth-page";
 import { GoogleButton } from "./google-button";
 import { PasswordInput } from "./password-input";
 import { useAfterSignIn } from "./use-after-sign-in";
+import { useSkipWhenSignedIn } from "./use-skip-when-signed-in";
 
 const rules = z.object({
   name: nameRule,
@@ -30,10 +31,8 @@ const rules = z.object({
 });
 
 export function SignUpForm() {
-  const router = useRouter();
   const returnPath = safeReturnPath(useSearchParams().get("next"));
   const afterSignIn = useAfterSignIn(returnPath);
-  const { data: session } = useSession();
   const [photo, setPhoto] = useState<File>();
   const [formError, setFormError] = useState<string>();
 
@@ -44,10 +43,7 @@ export function SignUpForm() {
   const { errors, isSubmitting, isSubmitSuccessful } = form.formState;
   const password = useWatch({ control: form.control, name: "password" });
 
-  const alreadySignedIn = Boolean(session) && !isSubmitting && !isSubmitSuccessful;
-  useEffect(() => {
-    if (alreadySignedIn) router.replace((returnPath ?? "/dashboard") as "/dashboard");
-  }, [alreadySignedIn, returnPath, router]);
+  useSkipWhenSignedIn(returnPath, { paused: isSubmitting || isSubmitSuccessful });
 
   async function signUp({ image, ...values }: z.infer<typeof rules>) {
     setFormError(undefined);
